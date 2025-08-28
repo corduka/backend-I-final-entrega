@@ -1,9 +1,10 @@
+// routes/products.router.js
 import { Router } from "express";
 import Product from "../models/product.model.js";
 
 const router = Router();
 
-// GET with pagination, filtering, sorting
+// ✅ GET with pagination, filtering, sorting
 router.get("/", async (req, res) => {
   try {
     const { limit = 10, page = 1, sort, query } = req.query;
@@ -38,6 +39,35 @@ router.get("/", async (req, res) => {
         ? `/api/products?page=${result.nextPage}`
         : null,
     });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+});
+
+// ✅ POST create new product
+router.post("/", async (req, res) => {
+  try {
+    const { title, description, price, category, available, thumbnail } =
+      req.body;
+
+    if (!title || !price) {
+      return res
+        .status(400)
+        .json({ status: "error", message: "Title and price are required" });
+    }
+
+    const newProduct = new Product({
+      title,
+      description,
+      price,
+      category,
+      available,
+      thumbnail,
+    });
+
+    await newProduct.save();
+
+    res.status(201).json({ status: "success", payload: newProduct });
   } catch (err) {
     res.status(500).json({ status: "error", message: err.message });
   }

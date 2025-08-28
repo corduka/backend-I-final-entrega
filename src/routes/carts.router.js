@@ -1,4 +1,5 @@
 import { Router } from "express";
+
 import Cart from "../models/cart.model.js";
 
 const router = Router();

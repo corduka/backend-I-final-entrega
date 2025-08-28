@@ -1,4 +1,4 @@
-// src/models/product.model.js
+// models/product.model.js
 import mongoose from "mongoose";
 import mongoosePaginate from "mongoose-paginate-v2";
 
@@ -16,4 +16,4 @@ productSchema.plugin(mongoosePaginate);
 
 const Product = mongoose.model("Product", productSchema);
 
-export default Product; // 👈 default export
+export default Product;
